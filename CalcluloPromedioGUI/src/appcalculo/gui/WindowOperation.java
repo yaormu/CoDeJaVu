@@ -12,19 +12,25 @@ import java.awt.Color;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-
 import javax.swing.JButton;
+
+import appcalculo.domain.Person;
+import appcalculo.domain.Process;
 
 public class WindowOperation extends JFrame implements ActionListener {
 
 	private static final long serialVersionUID = 1L;
 	
 	private JPanel contentPane;	
-	private JTextField txtNote1, txtNote2, txtNote3;
-	private JButton btnCalculate;
-	private JLabel lblAverage, lblResAverage, lblResult;
+	private JTextField txtNote1, txtNote2, txtNote3, txtName;
+	private JButton btnCalculate, btnPrintTotal;
+	private JLabel lblName, lblAverage, lblResAverage, lblResult;
+	
+	Process myProcess;
 	
 	public WindowOperation() {
+		myProcess = new Process();
+		
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setSize(491, 382);
 		setTitle("Calculo de Promedio");
@@ -48,72 +54,94 @@ public class WindowOperation extends JFrame implements ActionListener {
 		lblTitle.setBounds(0, 0, 477, 50);
 		contentPane.add(lblTitle);
 		
+		lblName = new JLabel("Nombre");
+		lblName.setBounds(10, 64, 60, 17);
+		contentPane.add(lblName);
+		
+		txtName = new JTextField();
+		txtName.setColumns(10);
+		txtName.setBounds(82, 62, 159, 21);
+		contentPane.add(txtName);
+		
 		JLabel lblNote1 = new JLabel("Nota1");
-		lblNote1.setBounds(12, 63, 60, 17);
+		lblNote1.setBounds(12, 104, 60, 17);
 		contentPane.add(lblNote1);
 		
 		txtNote1 = new JTextField();
 		txtNote1.setColumns(10);
-		txtNote1.setBounds(84, 61, 48, 21);
+		txtNote1.setBounds(84, 102, 48, 21);
 		contentPane.add(txtNote1);
 		
 		JLabel lblNote2 = new JLabel("Nota2");
-		lblNote2.setBounds(142, 63, 60, 17);
+		lblNote2.setBounds(142, 104, 60, 17);
 		contentPane.add(lblNote2);
 		
 		txtNote2 = new JTextField();
 		txtNote2.setColumns(10);
-		txtNote2.setBounds(193, 61, 48, 21);
+		txtNote2.setBounds(193, 102, 48, 21);
 		contentPane.add(txtNote2);
 		
 		JLabel lblNote3 = new JLabel("Nota3");
-		lblNote3.setBounds(259, 63, 60, 17);
+		lblNote3.setBounds(259, 104, 60, 17);
 		contentPane.add(lblNote3);
 		
 		txtNote3 = new JTextField();
 		txtNote3.setColumns(10);
-		txtNote3.setBounds(310, 61, 48, 21);
+		txtNote3.setBounds(310, 102, 48, 21);
 		contentPane.add(txtNote3);
 		
 		lblResult = new JLabel("Resultado");
-		lblResult.setBounds(12, 186, 229, 17);
+		lblResult.setBounds(12, 227, 229, 17);
 		contentPane.add(lblResult);
 		
 		lblResAverage = new JLabel("");
-		lblResAverage.setBounds(84, 137, 157, 17);
+		lblResAverage.setBounds(84, 178, 157, 17);
 		contentPane.add(lblResAverage);
 		
 		lblAverage = new JLabel("Promedio");
-		lblAverage.setBounds(12, 137, 60, 17);
+		lblAverage.setBounds(12, 178, 60, 17);
 		contentPane.add(lblAverage);
 		
 		btnCalculate = new JButton("Calcular");
-		btnCalculate.setBounds(253, 127, 105, 27);
+		btnCalculate.setBounds(253, 168, 105, 27);
 		btnCalculate.addActionListener(this);
 		contentPane.add(btnCalculate);
+		
+		btnPrintTotal = new JButton("Imprimir Total");
+		btnPrintTotal.addActionListener(this);
+		btnPrintTotal.setBounds(27, 299, 429, 27);
+		contentPane.add(btnPrintTotal);
 	}
 
 	@Override
 	public void actionPerformed(ActionEvent e) {
 		if (e.getSource() == btnCalculate) {
-			
 			calculateAverage();
+		}
+		else if (e.getSource() == btnPrintTotal) {
+			myProcess.printStudentList();
 		}
 
 	}
 
 	private void calculateAverage() {
+		Person student = new Person();
 		
 		try {
-			double n1 = Double.parseDouble(txtNote1.getText());
-			double n2 = Double.parseDouble(txtNote2.getText());
-			double n3 = Double.parseDouble(txtNote3.getText());
+			student.setName(txtName.getText());
+			student.setNote1(Double.parseDouble(txtNote1.getText()));
+			student.setNote2(Double.parseDouble(txtNote2.getText()));
+			student.setNote3(Double.parseDouble(txtNote3.getText()));
+			//double promedio = myProcess.calculateAverage(student);
+			student.setAverage(myProcess.calculateAverage(student));
 			
-			double average = (n1 + n2 + n3)/3;
+			lblResAverage.setText(student.getAverage() + "");
 			
-			lblResAverage.setText(average +"");
+			String result = myProcess.calculateFinal(student.getAverage());
 			
-			if (average > 3.5) {
+			myProcess.registerBD(student);
+			
+			if(result.equals("APROBADO")) {
 				lblResult.setText("PASO LA MATERIA");
 				lblResult.setForeground(Color.GREEN);
 			} else {
@@ -125,6 +153,8 @@ public class WindowOperation extends JFrame implements ActionListener {
 			JOptionPane.showMessageDialog(null, "Error ingreso de texto", "ERROR", JOptionPane.ERROR_MESSAGE);
 		} catch (Exception e) {
 			JOptionPane.showMessageDialog(null, "Ocurre un error, verifique los datos", "ERROR", JOptionPane.ERROR_MESSAGE);
+			System.out.println("ESTE ES EL ERROR ==> " + e.getMessage());
+			e.printStackTrace();
 		}
 		
 		
