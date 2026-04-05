@@ -27,17 +27,28 @@ public class Process {
 	}
 
 	public void registerBD(Person student) {
-		System.out.println("Registro en BD");
-		System.out.println(student);	
+		//System.out.println("Registro en BD");
+		//System.out.println(student);	
 		listPersons.add(student);
 	}
 
 	
 	public void printStudentList() {
-		System.out.print("============ Datos para BD: ============");
+		System.out.println("============ Datos para BD: ============");
 		for (Person person : listPersons) {
 			System.out.println(person);
 		}
+	}
+
+	public Person getStudent(String doc) {
+		Person people = null;
+		
+		for (Person person : listPersons) {
+			if (person.getDocument().equals(doc)) {
+				people = person;
+			}
+		}
+		return people;
 	} 
 
 }

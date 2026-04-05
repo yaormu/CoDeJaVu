@@ -1,29 +1,23 @@
 package appcalculo.domain;
 
 public class Person {
-	String name; 
-	double note1; 
-	double note2; 
-	double note3;
-	double average;
+	
+	private String document;
+	private String name; 
+	private double note1; 
+	private double note2; 
+	private double note3;
+	private double average;
 	
 	public Person() {};
-	
-	public Person(String name, double note1, double note2, double note3, double average) {
-		super();
-		this.name = name;
-		this.note1 = note1;
-		this.note2 = note2;
-		this.note3 = note3;
-		this.average = average;
+
+	public String getDocument() {
+		return document;
 	}
-	
-	public Person(String name, double note1, double note2, double note3) {
-		super();
-		this.name = name;
-		this.note1 = note1;
-		this.note2 = note2;
-		this.note3 = note3;
+
+
+	public void setDocument(String document) {
+		this.document = document;
 	}
 
 	public String getName() {
@@ -68,9 +62,15 @@ public class Person {
 
 	@Override
 	public String toString() {
-		return "Person [name=" + name + ", note1=" + note1 + ", note2=" + note2 + ", note3=" + note3 + ", average="
-				+ average + "]";
+		return "Person [document=" + document + ", name=" + name + ", note1=" + note1 + ", note2=" + note2 + ", note3="
+				+ note3 + ", average=" + average + "]";
 	}
+
+	
+	
+
+
+	
 	
 	
 	

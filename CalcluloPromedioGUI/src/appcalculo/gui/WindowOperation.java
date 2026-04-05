@@ -27,6 +27,9 @@ public class WindowOperation extends JFrame implements ActionListener {
 	private JLabel lblName, lblAverage, lblResAverage, lblResult;
 	
 	Process myProcess;
+	private JButton btnConsult;
+	private JLabel lblDocument;
+	private JTextField txtDocument;
 	
 	public WindowOperation() {
 		myProcess = new Process();
@@ -54,13 +57,18 @@ public class WindowOperation extends JFrame implements ActionListener {
 		lblTitle.setBounds(0, 0, 477, 50);
 		contentPane.add(lblTitle);
 		
+		txtDocument = new JTextField();
+		txtDocument.setColumns(10);
+		txtDocument.setBounds(318, 62, 159, 21);
+		contentPane.add(txtDocument);
+		
 		lblName = new JLabel("Nombre");
 		lblName.setBounds(10, 64, 60, 17);
 		contentPane.add(lblName);
 		
 		txtName = new JTextField();
 		txtName.setColumns(10);
-		txtName.setBounds(82, 62, 159, 21);
+		txtName.setBounds(70, 62, 159, 21);
 		contentPane.add(txtName);
 		
 		JLabel lblNote1 = new JLabel("Nota1");
@@ -109,8 +117,17 @@ public class WindowOperation extends JFrame implements ActionListener {
 		
 		btnPrintTotal = new JButton("Imprimir Total");
 		btnPrintTotal.addActionListener(this);
-		btnPrintTotal.setBounds(27, 299, 429, 27);
+		btnPrintTotal.setBounds(27, 299, 202, 27);
 		contentPane.add(btnPrintTotal);
+		
+		btnConsult = new JButton("Consultar");
+		btnConsult.setBounds(243, 299, 202, 27);
+		btnConsult.addActionListener(this);
+		contentPane.add(btnConsult);
+		
+		lblDocument = new JLabel("Documento");
+		lblDocument.setBounds(243, 64, 76, 17);
+		contentPane.add(lblDocument);
 	}
 
 	@Override
@@ -121,14 +138,22 @@ public class WindowOperation extends JFrame implements ActionListener {
 		else if (e.getSource() == btnPrintTotal) {
 			myProcess.printStudentList();
 		}
+		else if (e.getSource() == btnConsult) {
+			WindowConsult myWindowConsutl = new WindowConsult();
+			myWindowConsutl.assignProcess(myProcess);
+			myWindowConsutl.setVisible(true);
+		}
 
 	}
 
 	private void calculateAverage() {
+		
 		Person student = new Person();
 		
+		student.setName(txtName.getText());
+		student.setDocument(txtDocument.getText());
+		
 		try {
-			student.setName(txtName.getText());
 			student.setNote1(Double.parseDouble(txtNote1.getText()));
 			student.setNote2(Double.parseDouble(txtNote2.getText()));
 			student.setNote3(Double.parseDouble(txtNote3.getText()));
